@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Funding Pips inspired: Dark navy background with cyan/teal accent */
+  --background: #0a0b0f;
+  --foreground: #fafafa;
+  --card: #111318;
+  --card-foreground: #fafafa;
+  --primary: #00d4aa;
+  --primary-foreground: #0a0b0f;
+  --secondary: #1a1d24;
+  --secondary-foreground: #fafafa;
+  --muted: #161922;
+  --muted-foreground: #8b92a8;
+  --accent: #1a1d24;
+  --accent-foreground: #fafafa;
+  --border: #252a36;
+  --input: #1a1d24;
+  --ring: #00d4aa;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #0a0b0f;
+  --foreground: #fafafa;
+  --card: #111318;
+  --card-foreground: #fafafa;
+  --primary: #00d4aa;
+  --primary-foreground: #0a0b0f;
+  --secondary: #1a1d24;
+  --secondary-foreground: #fafafa;
+  --muted: #161922;
+  --muted-foreground: #8b92a8;
+  --accent: #1a1d24;
+  --accent-foreground: #fafafa;
+  --border: #252a36;
+  --input: #1a1d24;
+  --ring: #00d4aa;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-syne), var(--font-inter), system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-syne), var(--font-inter), system-ui, sans-serif;
+    font-weight: 600;
+  }
+}
+
+/* Grain overlay - very subtle for depth only */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Simple fade-in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-fade-in-delay {
+  animation: fade-in 0.6s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+/* Industry ticker animation */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+/* Simple pulse for CTA */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+/* Slow pulse for gradient orbs */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Shimmer effect for loading/skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Button hover - subtle, professional */
+.hover-glow {
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 0 1px rgba(0, 212, 170, 0.3);
+}
+
+/* Card hover - subtle lift, no glow */
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.4);
+  border-color: rgba(0, 212, 170, 0.25);
+}
+
+/* Logo / brand text - static, professional */
+.gradient-text,
+.gradient-text-animated {
+  color: #00d4aa;
+  -webkit-text-fill-color: #00d4aa;
+}
+
+/* Section heading - thin accent line */
+.section-heading {
+  position: relative;
+  display: inline-block;
+}
+.section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 40px;
+  height: 2px;
+  background: #00d4aa;
+  border-radius: 1px;
+}
+
+/* Border gradient animation */
+@keyframes border-gradient {
+  0%, 100% {
+    border-color: rgba(0, 212, 170, 0.3);
+  }
+  50% {
+    border-color: rgba(0, 212, 170, 0.6);
+  }
+}
+
+.animate-border {
+  animation: border-gradient 3s ease-in-out infinite;
+}
+
+/* Rotate animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Ticker edge fade - apply to wrapper around the scrolling content */
+.ticker-wrap {
+  mask-image: linear-gradient(to right, transparent 0%, black 100px, black calc(100% - 100px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 100px, black calc(100% - 100px), transparent 100%);
+}
+
+/* Nav link - simple underline */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background: #00d4aa;
+  transition: width 0.2s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Hero badge - clean border, no glow */
+.hero-badge {
+  border: 1px solid rgba(0, 212, 170, 0.3);
+}
